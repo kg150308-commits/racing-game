@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1b" />
+  <meta name="description" content="APEX RUSH — solo time-trial racing." />
+  <title>APEX RUSH | Time Trial</title>
+</head>
+<body>
+  <div id="app">
+
+    <!-- LOGIN SCREEN -->
+    <section id="auth-screen" class="screen auth-screen">
+      <div class="auth-card panel">
+        <div class="brand">
+          <span>APEX</span>
+          <strong>RUSH<span class="slashes">///</span></strong>
+        </div>
+
+        <p class="eyebrow">SOLO TIME TRIAL</p>
+        <h1>Own the racing line.</h1>
+        <p class="muted">
+          Sign in to save your lap times and compete on the global leaderboard.
+        </p>
+
+        <div class="tabs">
+          <button id="login-tab" class="tab active">LOGIN</button>
+          <button id="signup-tab" class="tab">CREATE ACCOUNT</button>
+        </div>
+
+        <form id="auth-form">
+          <label id="username-wrap" class="field hidden">
+            RACING NAME
+            <input id="username" maxlength="18"
+              autocomplete="nickname" placeholder="e.g. ApexDriver" />
+          </label>
+
+          <label class="field">
+            EMAIL
+            <input id="email" type="email" required
+              autocomplete="email" placeholder="you@example.com" />
+          </label>
+
+          <label class="field">
+            PASSWORD
+            <input id="password" type="password" required
+              minlength="6" autocomplete="current-password"
+              placeholder="At least 6 characters" />
+          </label>
+
+          <button class="primary full" type="submit" id="auth-submit">
+            ENTER THE GRID <span>↗</span>
+          </button>
+        </form>
+        <button type="button" id="show-pass" class="text-button">Show password</button>
+        <button type="button" id="guest-button" class="secondary full">Play as guest</button>
+
+        <p id="auth-message" class="notice" aria-live="polite">
+          Set up Supabase to enable accounts and shared scores.
+        </p>
+        <p class="tiny muted">
+          You can also run the game in local demo mode without Supabase.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="screen hidden">
+      <header class="topbar">
+        <div class="brand small">
+          <span>APEX</span>
+          <strong>RUSH<span class="slashes">///</span></strong>
+        </div>
+
+        <nav>
+          <span class="nav-active">TIME TRIAL</span>
+          <span>GARAGE</span>
+          <span>CIRCUITS</span>
+        </nav>
+
+        <div class="user-chip">
+          <span class="user-dot"></span>
+          <b id="player-name">PLAYER</b>
+          <button id="logout-button" class="text-button">LOG OUT</button>
+        </div>
+      </header>
+
+      <main class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">ONE DRIVER. ONE TRACK. YOUR BEST TIME.</p>
+          <h1>CHASE<br /><em>THE LIMIT.</em></h1>
+          <p class="muted">
+            Take on three laps. Find the perfect racing line.
+            Put your name at the top.
+          </p>
+
+          <button id="start-button" class="primary">
+            START TIME TRIAL <span>↗</span>
+          </button>
+
+          <div class="quick-stats">
+            <div>
+              <b id="home-best">--:--.---</b>
+              <span>PERSONAL BEST</span>
+            </div>
+            <div>
+              <b>03</b>
+              <span>LAPS</span>
+            </div>
+            <div>
+              <b>01</b>
+              <span>CIRCUIT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art" id="showroom"><div class="hero-label">CIRCUIT 01 <b>NEON COAST</b></div></div>
+      </main>
+
+      <section class="lower-grid">
+        <article class="panel leaderboard-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">GLOBAL RANKINGS</p>
+              <h2>LEADERBOARD</h2>
+            </div>
+            <span class="live-pill">● LIVE</span>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list">
+            <p class="muted">No times recorded yet. Be the first.</p>
+          </div>
+        </article>
+
+        <article class="panel track-panel">
+          <p class="eyebrow">YOUR NEXT CHALLENGE</p>
+          <h2>NEON COAST</h2>
+          <p class="muted">
+            A flowing high-speed circuit with sweeping corners
+            and a technical final sector.
+          </p>
+
+          <div class="track-stats">
+            <div><b id="track-length">-</b><span>TRACK LENGTH</span></div>
+            <div><b>12</b><span>CORNERS</span></div>
+            <div><b>DRY</b><span>CONDITIONS</span></div>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- RACE SCREEN -->
+    <section id="race-screen" class="screen race-screen hidden">
+      <div id="game-canvas"></div>
+
+      <div class="race-top">
+        <div class="hud-panel">
+          <p class="eyebrow">APEX RUSH / TIME TRIAL</p>
+          <b id="race-player">PLAYER</b>
+          <span>NEON COAST · 3 LAPS</span>
+        </div>
+
+        <div class="hud-panel timer-panel">
+          <span>SESSION TIME</span>
+          <b id="session-time">00:00.000</b>
+        </div>
+
+        <div class="hud-panel lap-panel">
+          <span>LAP</span>
+          <b><i id="lap-number">1</i> <small>/ 3</small></b>
+          <span id="lap-time">LAP 00:00.000</span>
+        </div>
+      </div>
+
+      <div class="race-bottom">
+        <div class="hud-panel controls">
+          <b>DRIVING CONTROLS</b>
+          <span>W / ↑ ACCELERATE</span>
+          <span>S / ↓ BRAKE</span>
+          <span>A D / ← → STEER</span>
+          <span>SHIFT BOOST</span><span>R RESET · ESC PAUSE</span>
+        </div>
+
+        <div class="speed-panel">
+          <div class="speed">
+            <b id="speed-value">000</b>
+            <span>KM/H</span>
+          </div>
+          <div class="gear">
+            <span>GEAR</span>
+            <b id="gear-value">1</b>
+          </div>
+          <div class="rpm">
+            <div id="rpm-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="race-message" class="race-message hidden"></div>
+
+      <button id="pause-button" class="pause-button">
+        Ⅱ PAUSE
+      </button>
+
+      <!-- PAUSE MENU -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel overlay-card">
+          <p class="eyebrow">SESSION PAUSED</p>
+          <h2>TAKE A BREATHER.</h2>
+          <button id="resume-button" class="primary full">RESUME</button>
+          <button id="quit-button" class="secondary full">
+            QUIT TO MENU
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS MENU -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="panel overlay-card result-card">
+          <p class="eyebrow">CHEQUERED FLAG</p>
+          <h2>SESSION COMPLETE</h2>
+
+          <div class="result-time" id="result-total">00:00.000</div>
+          <p class="muted">TOTAL TIME</p>
+
+          <div class="result-stats">
+            <div>
+              <b id="result-best">--:--.---</b>
+              <span>BEST LAP</span>
+            </div>
+            <div>
+              <b id="result-laps">3 / 3</b>
+              <span>LAPS COMPLETED</span>
+            </div>
+          </div>
+
+          <p id="result-status" class="notice"></p>
+          <button id="result-home" class="primary full">
+            BACK TO HOME
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
