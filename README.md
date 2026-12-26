@@ -4,8 +4,7 @@ A 3D time-trial racing game you play in your browser. Race three laps and try to
 
 ## Play now
 
-[Play Apex Rush]([https://YOUR-GAME-LINK](https://racing-game-three-ruby.vercel.app))
-
+[Play Apex Rush](https://racing-game-three-ruby.vercel.app)
 No download needed. You'll need a computer with a keyboard.
 
 ## How to play
