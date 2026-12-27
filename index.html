@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080d1b" />
+  <meta name="theme-color" content="#0b0d17" />
   <meta name="description" content="APEX RUSH — solo time-trial racing." />
   <title>APEX RUSH | Time Trial</title>
 </head>
@@ -50,7 +50,7 @@
           </label>
 
           <button class="primary full" type="submit" id="auth-submit">
-            ENTER THE GRID <span>↗</span>
+            ENTER THE GRID
           </button>
         </form>
         <button type="button" id="show-pass" class="text-button">Show password</button>
@@ -96,7 +96,7 @@
           </p>
 
           <button id="start-button" class="primary">
-            START TIME TRIAL <span>↗</span>
+            START TIME TRIAL
           </button>
 
           <div class="quick-stats">
@@ -125,7 +125,7 @@
               <p class="eyebrow">GLOBAL RANKINGS</p>
               <h2>LEADERBOARD</h2>
             </div>
-            <span class="live-pill">● LIVE</span>
+            <span class="live-pill">LIVE</span>
           </div>
           <div id="leaderboard-list" class="leaderboard-list">
             <p class="muted">No times recorded yet. Be the first.</p>
@@ -153,54 +153,56 @@
     <section id="race-screen" class="screen race-screen hidden">
       <div id="game-canvas"></div>
 
-      <div class="race-top">
-        <div class="hud-panel">
-          <p class="eyebrow">APEX RUSH / TIME TRIAL</p>
-          <b id="race-player">PLAYER</b>
-          <span>NEON COAST · 3 LAPS</span>
+      <!-- TIMING TOWER -->
+      <aside class="hud tower">
+        <div class="tower-head">
+          <b>LAP <i id="lap-number">1</i>/3</b>
+          <span id="session-time">00:00.000</span>
         </div>
+        <ol id="tower-list"></ol>
+        <div class="tower-foot"><span id="race-player">PLAYER</span></div>
+      </aside>
 
-        <div class="hud-panel timer-panel">
-          <span>SESSION TIME</span>
-          <b id="session-time">00:00.000</b>
-        </div>
-
-        <div class="hud-panel lap-panel">
-          <span>LAP</span>
-          <b><i id="lap-number">1</i> <small>/ 3</small></b>
-          <span id="lap-time">LAP 00:00.000</span>
-        </div>
-      </div>
-
-      <div class="race-bottom">
-        <div class="hud-panel controls">
-          <b>DRIVING CONTROLS</b>
-          <span>W / ↑ ACCELERATE</span>
-          <span>S / ↓ BRAKE</span>
-          <span>A D / ← → STEER</span>
-          <span>SHIFT BOOST</span><span>R RESET · ESC PAUSE</span>
-        </div>
-
-        <div class="speed-panel">
-          <div class="speed">
-            <b id="speed-value">000</b>
-            <span>KM/H</span>
-          </div>
-          <div class="gear">
-            <span>GEAR</span>
-            <b id="gear-value">1</b>
-          </div>
-          <div class="rpm">
-            <div id="rpm-fill"></div>
-          </div>
+      <!-- LAP TIMER, DELTA, SECTORS -->
+      <div class="hud timing">
+        <b id="lap-time">00:00.000</b>
+        <span id="delta" class="delta">NO REF</span>
+        <div class="sectors">
+          <div id="s0"><span>S1</span><b>--.---</b></div>
+          <div id="s1"><span>S2</span><b>--.---</b></div>
+          <div id="s2"><span>S3</span><b>--.---</b></div>
         </div>
       </div>
 
-      <div id="race-message" class="race-message hidden"></div>
+      <!-- TRACK MAP -->
+      <div class="hud map-box">
+        <svg viewBox="-220 -220 440 440" aria-label="Track map">
+          <polygon id="map" />
+          <rect id="map-dot" x="-9" y="-9" width="18" height="18" />
+        </svg>
+        <span>NEON COAST</span>
+      </div>
+      <button id="pause-button" class="pause-button">PAUSE</button>
 
-      <button id="pause-button" class="pause-button">
-        Ⅱ PAUSE
-      </button>
+      <!-- START LIGHTS AND RACE CONTROL -->
+      <div id="lights" class="lights hidden"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="race-message" class="race-message hidden" aria-live="polite"></div>
+
+      <!-- STEERING WHEEL DASH -->
+      <div class="hud wheel">
+        <div id="leds" class="leds"></div>
+        <div class="pedal brake"><i id="brake-fill"></i><span>BRK</span></div>
+        <div class="readout"><b id="speed-value">000</b><span>KM/H</span></div>
+        <b id="gear-value" class="gear">N</b>
+        <div class="readout"><b id="ers" class="ers">ERS</b><span>SHIFT</span></div>
+        <div class="pedal throttle"><i id="throttle-fill"></i><span>THR</span></div>
+      </div>
+
+      <div class="hud controls">
+        <span>W/UP throttle</span><span>S/DOWN brake</span>
+        <span>A D steer</span><span>SHIFT boost</span>
+        <span>R reset</span><span>M mute</span><span>ESC pause</span>
+      </div>
 
       <!-- PAUSE MENU -->
       <div id="pause-overlay" class="overlay hidden">
